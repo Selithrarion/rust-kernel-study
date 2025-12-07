@@ -1,0 +1,26 @@
+[package]
+name = "selithrarion_driver"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wdk = { workspace = true }
+wdk-alloc = { workspace = true }
+wdk-panic = { workspace = true }
+wdk-sys = { workspace = true }
+shared = { path = "../shared" }
+
+[build-dependencies]
+wdk-build = { workspace = true }
+cc = "1.2"
+
+[package.metadata.wdk.driver-model]
+driver-type = "WDM"
+
+[features]
+default = []
+nightly = ["wdk/nightly", "wdk-sys/nightly"]

@@ -1,0 +1,24 @@
+[workspace]
+members = [
+    "crates/app",
+    "crates/driver",
+    "crates/shared",
+]
+
+resolver = "2"
+
+[workspace.dependencies]
+wdk = "0.4.1"
+wdk-alloc = "0.4.1"
+wdk-panic = "0.4.1"
+wdk-sys = "0.5.1"
+wdk-build = "0.5.1"
+windows = "0.62.2"
+
+[profile.dev]
+panic = "abort"
+lto = true
+
+[profile.release]
+panic = "abort"
+lto = true
